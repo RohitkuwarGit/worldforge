@@ -41,9 +41,9 @@ This may change as experiments progress.
 | Member | Role | Area |
 |--------|------|------|
 | Rohit Kuwar | Team lead | Integration, code review |
-| TBD | Member 2 | Data and preprocessing |
-| TBD | Member 3 | Model architecture |
-| TBD | Member 4 | Training and evaluation |
+| TBD | Perugu  Jyoshna | Data and preprocessing |
+| TBD | Mohammad Yasir | Model architecture |
+| TBD | Prajwa lkumar| Training and evaluation |
 
 ## Workflow
 
