@@ -43,7 +43,7 @@ This may change as experiments progress.
 | Rohit Kuwar | Team lead | Integration, code review |
 | TBD | Perugu  Jyoshna | Data and preprocessing |
 | TBD | Mohammad Yasir | Model architecture |
-| TBD | Prajwa lkumar| Training and evaluation |
+| TBD | Prajwal kumar| Training and evaluation |
 
 ## Workflow
 
