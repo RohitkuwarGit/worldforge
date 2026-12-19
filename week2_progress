@@ -1,0 +1,36 @@
+# Week 2 Progress Log (18 Dec to 24 Dec 2026)
+
+## Status summary
+- Week 2 plan merged into main via PR #7
+- Interface contracts and encoder decision are documented in docs/
+- Team tasks for Week 2 are assigned (see issues)
+
+## Per-member progress
+
+### Lead (Rohit): architecture and integration
+- [x] Week 2 plan written and merged (PR #7)
+- [ ] Review member PRs within 24 hours
+- [ ] Gym agent API skeleton
+- [ ] Week 2 write-up submitted on the portal
+
+### Member 1: data and latents
+- [ ] MiniGrid (frame, action, next_frame) pairs generated
+- [ ] Frames encoded to 4x16x16 latents with sd-vae-ft-mse
+- [ ] Reconstruction eval script
+- [ ] First latent batch shared by 21 Dec
+
+### Member 2: model core
+- [ ] Action-conditioned DiT skeleton
+- [ ] Minimal training loop on a small latent batch
+- [ ] Shapes checked against interface contracts
+
+### Member 3: streaming and UI
+- [ ] React canvas skeleton
+- [ ] aiortc server with DataChannel prototype
+- [ ] FPS and latency counters
+
+## Blockers
+- None reported yet
+
+## Next check-in
+- Update this file on 22 Dec with completed items
