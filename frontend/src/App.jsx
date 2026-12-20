@@ -1,14 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const BACKEND = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000'
+const KEY_ACTIONS = {
+  w: 'MOVE_FORWARD', ArrowUp: 'MOVE_FORWARD',
+  s: 'MOVE_BACKWARD', ArrowDown: 'MOVE_BACKWARD',
+  a: 'TURN_LEFT', ArrowLeft: 'TURN_LEFT',
+  d: 'TURN_RIGHT', ArrowRight: 'TURN_RIGHT',
+  ' ': 'NOOP'
+}
+
 export default function App() {
   const videoRef = useRef(null)
   const pcRef = useRef(null)
   const channelRef = useRef(null)
+  const sentAt = useRef({})
   const [status, setStatus] = useState('Disconnected')
-  const fps = 0
-  const latency = '--'
-  const lastAction = 'NOOP'
+  const [fps, setFps] = useState(0)
+  const [latency, setLatency] = useState('--')
+  const [lastAction, setLastAction] = useState('NOOP')
   const [error, setError] = useState('')
 
   const disconnect = useCallback(() => {
@@ -18,6 +27,15 @@ export default function App() {
     pcRef.current = null
     if (videoRef.current) videoRef.current.srcObject = null
     setStatus('Disconnected')
+  }, [])
+
+  const sendAction = useCallback((action) => {
+    setLastAction(action)
+    const channel = channelRef.current
+    if (!channel || channel.readyState !== 'open') return
+    const request_id = `${Date.now()}-${Math.random().toString(16).slice(2)}`
+    sentAt.current[request_id] = performance.now()
+    channel.send(JSON.stringify({ action, request_id }))
   }, [])
 
   const connect = async () => {
@@ -30,6 +48,15 @@ export default function App() {
       const channel = pc.createDataChannel('world-actions')
       channelRef.current = channel
       channel.onopen = () => setStatus('Connected')
+      channel.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data)
+          if (msg.request_id && sentAt.current[msg.request_id]) {
+            setLatency(`${(performance.now() - sentAt.current[msg.request_id]).toFixed(1)} ms`)
+            delete sentAt.current[msg.request_id]
+          }
+        } catch {}
+      }
       pc.ontrack = (event) => {
         if (videoRef.current) {
           videoRef.current.srcObject = event.streams[0]
@@ -56,6 +83,34 @@ export default function App() {
       disconnect()
     }
   }
+
+  useEffect(() => {
+    const onKey = (event) => {
+      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
+      const action = KEY_ACTIONS[key]
+      if (!action) return
+      if (key.startsWith('Arrow') || key === ' ') event.preventDefault()
+      if (!event.repeat) sendAction(action)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [sendAction])
+
+  useEffect(() => {
+    let frames = 0, last = performance.now(), raf
+    const tick = () => {
+      frames++
+      const now = performance.now()
+      if (now - last >= 1000) {
+        setFps(Math.round(frames * 1000 / (now - last)))
+        frames = 0
+        last = now
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   useEffect(() => () => {
     try { channelRef.current?.close() } catch {}
@@ -87,12 +142,12 @@ export default function App() {
           <div className="panel-head">CONTROLS <small>W A S D</small></div>
           <p>Use your keyboard or tap a direction.</p>
           <div className="dpad">
-            <button className="up">W</button>
-            <button>A</button>
-            <button>S</button>
-            <button>D</button>
+            <button className="up" onClick={() => sendAction('MOVE_FORWARD')}>W</button>
+            <button onClick={() => sendAction('TURN_LEFT')}>A</button>
+            <button onClick={() => sendAction('MOVE_BACKWARD')}>S</button>
+            <button onClick={() => sendAction('TURN_RIGHT')}>D</button>
           </div>
-          <button className="stop">STOP / NOOP</button>
+          <button className="stop" onClick={() => sendAction('NOOP')}>STOP / NOOP</button>
           <div className="buttons"><button className="connect" onClick={connect} disabled={status === 'Connecting...' || status === 'Connected'}>Connect</button><button className="disconnect" onClick={disconnect}>Disconnect</button></div>
         </div>
         <div className="panel metrics">
