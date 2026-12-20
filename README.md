@@ -30,3 +30,13 @@ If activation is blocked:
 .venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 Health check: http://localhost:8000/health
+
+## Run frontend (new terminal)
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open http://localhost:5173.
+
+Click Connect, then use W/A/S/D or the on-screen buttons.
