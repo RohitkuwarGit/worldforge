@@ -67,3 +67,9 @@ Built as Infotact Project 2 (Frontier Generative AI Engineering Vol. III).
 ## License
 
 MIT, see [LICENSE](LICENSE).
+## Data pipeline (Week 2)
+
+1. `python src/generate_dataset.py` creates MiniGrid (frame, action, next_frame) pairs at 128x128.
+2. `python src/encode_latents.py` reads that .pt file and encodes the frames with sd-vae-ft-mse into 4x16x16 latents.
+
+Run the generator first, because the encoder depends on its output.
