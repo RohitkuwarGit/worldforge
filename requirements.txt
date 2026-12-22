@@ -1,4 +1,6 @@
-torch
+git add requirements.txt
+git commit -m "Add minigrid to requirements for the dataset generator"
+git push -u origin add-minigrid-requirementtorch
 torchvision
 numpy
 pyyaml
