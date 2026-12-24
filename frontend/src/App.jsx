@@ -157,6 +157,11 @@ export default function App() {
         </div>
       </aside>
     </section>
+    <section className="bottom">
+      <div className="panel"><div className="panel-head">FRAME COMPARISON <small>PLACEHOLDER</small></div><div className="comparison"><div>PREVIOUS FRAME</div><b>→</b><div>CURRENT FRAME<br/><small>Live stream above</small></div></div></div>
+      <div className="panel integration"><div className="panel-head">MODEL INTEGRATION <small>MEMBER 02</small></div><p>The current stream uses a temporary demo scene. Connect Member 2's trained model through the backend adapter when it is ready.</p><code>model.step(previous_frames, action)</code><small>● DEMO MODE · AI MODEL NOT CONNECTED</small></div>
+    </section>
+    <footer>WORLDFORGE · STREAMING PLAYGROUND · MEMBER 03</footer>
   </main>
 }
 
